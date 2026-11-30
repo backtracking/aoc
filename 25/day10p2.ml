@@ -112,6 +112,40 @@ let solve_for fuel targets buttons =
   try solve_for ~debug:false fuel targets buttons; assert false
   with Yes -> true | No -> false
 
+let solve_mod ?(debug=false) ~p fuel targets buttons =
+  if debug then printf "modulo %d@." p;
+  let nb = Array.length buttons in
+  let module M = Modular(struct let m = p end) in
+  let open M in
+  let targets = Array.map of_int targets in
+  let sol = Array.make nb 0 in
+  let rec solve f b =
+    if b = nb then (
+      if debug then printf "  f=%d targets=%a@."
+                      f (print_array pp_print_int) targets;
+      if f = 0 && Array.for_all ((=) 0) targets then (
+        printf "  mod %d => solution=%a targets=%a@."
+          p (print_array pp_print_int) sol (print_array pp_print_int) targets;
+        raise Yes
+      )
+    ) else
+      for v = 0 to p-1 do
+        sol.(b) <- v;
+        if debug then printf "b=%d v=%d@." b v;
+        solve (f -- v) (b + 1);
+        List.iter (fun t -> targets.(t) <- targets.(t) -- 1) buttons.(b);
+      done
+  in
+  try solve (of_int fuel) 0; printf "  mod %d => false@." p; false
+  with Yes -> printf "  mod %d => true@." p; true
+
+let solve_for ?(debug=false) fuel targets buttons =
+  solve_mod ~p:2  ~debug fuel targets buttons &&
+  solve_mod ~p:3  ~debug fuel targets buttons &&
+  solve_mod ~p:5  ~debug fuel targets buttons &&
+  solve_mod ~p:7  ~debug fuel targets buttons &&
+  solve_mod ~p:11 ~debug fuel targets buttons
+
 let total = ref 0
 
 let solve m =
@@ -120,14 +154,11 @@ let solve m =
   let buttons = Array.of_list m.buttons in
   let minf = List.fold_left max 0 m.joltage in
   let maxf = List.fold_left (+) 0 m.joltage in
-
-  (* let minf = 51 in *)
-  (* let maxf = 51 in *)
-
+  let debug = false in
   let rec solve fuel =
     printf "solve %d =>@." fuel;
     if fuel > maxf then (printf "fuel too large!@."; exit 1);
-    if solve_for fuel targets buttons then (printf "OK@."; fuel)
+    if solve_for ~debug fuel targets buttons then (printf "OK@."; fuel)
     else (printf "NO@."; solve (fuel + 1))
   in
   printf "  min fuel = %d@." minf;
