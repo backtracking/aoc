@@ -13,11 +13,11 @@
  (modules day1)
  (libraries lib grid))
 
-;; (executable
-;;  (name day1p2)
-;;  (promote (until-clean))
-;;  (modules day1p2)
-;;  (libraries lib grid))
+(executable
+ (name day1p2)
+ (promote (until-clean))
+ (modules day1p2)
+ (libraries lib grid))
 
 ;; (executable
 ;;  (name day2)
