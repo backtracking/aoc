@@ -85,11 +85,11 @@
  (modules day7)
  (libraries lib grid))
 
-;; (executable
-;;  (name day7p2)
-;;  (promote (until-clean))
-;;  (modules day7p2)
-;;  (libraries lib grid))
+(executable
+ (name day7p2)
+ (promote (until-clean))
+ (modules day7p2)
+ (libraries zarith lib grid))
 
 (executable
  (name day8)
@@ -103,11 +103,11 @@
  (modules day8p2)
  (libraries lib grid))
 
-;; (executable
-;;  (name day9)
-;;  (promote (until-clean))
-;;  (modules day9)
-;;  (libraries lib grid))
+(executable
+ (name day9)
+ (promote (until-clean))
+ (modules day9)
+ (libraries lib grid))
 
 ;; (executable
 ;;  (name day9p2)
