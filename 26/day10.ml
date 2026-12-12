@@ -18,8 +18,6 @@ let grids =
   iter_lines stdin parse;
   List.rev !grids
 
-let good c = c <> '#'
-
 let solve_one g =
   let module B = BFS(struct
     type t = position

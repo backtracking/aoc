@@ -121,11 +121,11 @@
  (modules day10)
  (libraries lib grid))
 
-;; (executable
-;;  (name day10p2)
-;;  (promote (until-clean))
-;;  (modules day10p2)
-;;  (libraries zarith lib grid))
+(executable
+ (name day10p2)
+ (promote (until-clean))
+ (modules day10p2)
+ (libraries lib grid))
 
 ;; (executable
 ;;  (name day10p2z3)
